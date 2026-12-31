@@ -51,8 +51,10 @@ python score.py --cases practice --results results_nodrift
 | Variant | Precision | Recall | F0.5 | Insufficient F1 | Geometry / 18 | Brier | Total / 20 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Reference (`brief.md`) | 0.91 | 0.40 | 0.72 | 0.93 | 13.88 | 0.108 | 14.7 |
-| `run.py --no-drift` | 0.80 | 0.80 | 0.80 | 1.00 | 15.20 | 0.140 | 15.9 |
-| `run.py` (full) | 0.84 | 0.84 | 0.84 | 1.00 | **15.76** | 0.111 | **16.7** |
+| `run.py --no-drift` | 0.91 | 0.80 | 0.88 | 1.00 | 16.39 | 0.072 | 17.7 |
+| `run.py` (full) | 0.95 | 0.84 | 0.93 | 1.00 | **17.01** | 0.039 | **18.6** |
+
+See [report.md](report.md) and `figures/` for the decision rule, controlled drift ablation, failure diagnostics, and synthetic stress tests (`4.0 m` ceiling, `+37°` rotation, mirror copy, and wall tilt limits).
 
 ## Approach Summary
 
@@ -65,4 +67,4 @@ python score.py --cases practice --results results_nodrift
    - Check shifted peak (`85–390 mm`, two-sided consistent or strong single-sided) → **`move_wall`**.
    - Check floor/ceiling continuity (`fc_under >= 0.65`, `fc_pos >= 0.65`, `fc_neg >= 0.65`, low wall coverage) → **`delete_wall`**.
    - Check absent wall and absent floor/ceiling (`cov0 <= 0.10`, all `fc < 0.25`) → **`insufficient_evidence`**.
-5. **Missing wall extraction**: Mask out points explained by kept/anchor/moved/short walls, then iteratively extract unexplained vertical planar segments with 2D PCA/SVD line refitting, vertical-span and height-distribution filtering (rejecting low furniture and header strips above openings), and opposite-face pairing into centrelines (`0.10 m` default thickness if single-sided).
+5. **Missing wall extraction**: Mask out points explained by kept/anchor/moved/short walls, then iteratively extract unexplained vertical planar segments with 2-pass 2D PCA/SVD line refitting, vertical-span and height-distribution filtering (rejecting low furniture and header strips above openings), physical floor/ceiling separation filtering (rejecting interior clutter where floor/ceiling continues uninterrupted under and on both sides), and opposite-face pairing into centrelines (`0.10 m` default thickness if single-sided).

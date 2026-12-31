@@ -650,6 +650,7 @@ def _fit_2d_line(xy: np.ndarray, ref_u: np.ndarray, ref_n_in: np.ndarray) -> tup
 def detect_missing_walls(
     pts_v: np.ndarray,
     nrm_v: np.ndarray,
+    pts_fc: np.ndarray,
     analyses: list[dict],
     wall_states: dict[str, dict],
     z_floor: float,
@@ -837,6 +838,33 @@ def detect_missing_walls(
         if _overlap_with_model_wall(c_start, c_end, analyses, wall_states):
             continue
 
+        # Physics check: reject interior clutter/wardrobes/curtains where floor/ceiling
+        # continues uninterrupted underneath AND on both sides of the candidate segment.
+        d_chk = c_end - c_start
+        L_chk = float(np.linalg.norm(d_chk))
+        if L_chk < 1e-6:
+            continue
+        u_chk = d_chk / L_chk
+        n_chk = np.array([-u_chk[1], u_chk[0]], dtype=np.float64)
+        rel_fc = pts_fc[:, :2] - c_start
+        a_fc = rel_fc @ u_chk
+        p_fc = rel_fc @ n_chk
+        m_fc = (a_fc >= 0.0) & (a_fc <= L_chk)
+        n_lb = max(1, int(math.ceil(L_chk / LEN_BIN)))
+
+        def _fc_cov(lo: float, hi: float) -> float:
+            sel = a_fc[m_fc & (p_fc >= lo) & (p_fc <= hi)]
+            if len(sel) == 0:
+                return 0.0
+            return float(len(np.unique(np.clip((sel / LEN_BIN).astype(int), 0, n_lb - 1))) / n_lb)
+
+        half_tc = 0.5 * thickness
+        fc_u = _fc_cov(-half_tc, half_tc)
+        fc_p = _fc_cov(half_tc + 0.04, half_tc + 0.35)
+        fc_n = _fc_cov(-half_tc - 0.35, -half_tc - 0.04)
+        if fc_u >= 0.55 and fc_p >= 0.55 and fc_n >= 0.55:
+            continue
+
         is_dup = False
         d_new = c_end - c_start
         L_new = float(np.linalg.norm(d_new))
@@ -904,7 +932,7 @@ def solve_case(scan_path: Path, model_path: Path, use_drift: bool = True) -> dic
     drifts = estimate_room_drifts(analyses) if use_drift else {}
 
     edits, absts, wall_states = decide_wall_edits(analyses, drifts, use_drift=use_drift)
-    add_edits = detect_missing_walls(pts_v, nrm_v, analyses, wall_states, z_floor, z_ceil)
+    add_edits = detect_missing_walls(pts_v, nrm_v, pts_fc, analyses, wall_states, z_floor, z_ceil)
     edits.extend(add_edits)
 
     return {"edits": edits, "insufficient_evidence": absts}

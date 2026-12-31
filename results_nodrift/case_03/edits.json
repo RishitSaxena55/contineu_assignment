@@ -29,32 +29,6 @@
       ],
       "thickness": 0.1,
       "confidence": 0.794
-    },
-    {
-      "op": "add_wall",
-      "start": [
-        4.1439,
-        -1.3156
-      ],
-      "end": [
-        3.1582,
-        -1.7249
-      ],
-      "thickness": 0.1,
-      "confidence": 0.8
-    },
-    {
-      "op": "add_wall",
-      "start": [
-        2.3037,
-        -0.4601
-      ],
-      "end": [
-        1.1377,
-        -0.9606
-      ],
-      "thickness": 0.1,
-      "confidence": 0.8
     }
   ],
   "insufficient_evidence": [
