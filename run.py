@@ -283,7 +283,7 @@ def analyze_wall(
             sm = (side * dot) >= NORMAL_DOT_THRESH
             if np.any(sm):
                 c_vals = p_m[sm] - side * half_t
-                hit = np.abs(c_vals) <= 0.065
+                hit = np.abs(c_vals) <= 0.040
                 cnt0_by_side[side] = int(hit.sum())
                 if cnt0_by_side[side] > 0:
                     lbins = np.clip((a_m[sm][hit] / LEN_BIN).astype(int), 0, n_lbins - 1)
