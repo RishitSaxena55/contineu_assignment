@@ -20,15 +20,15 @@
     {
       "op": "add_wall",
       "start": [
-        2.0727,
-        0.1901
+        2.0923,
+        0.187
       ],
       "end": [
-        -0.6985,
-        -0.9824
+        -0.6944,
+        -0.9921
       ],
-      "thickness": 0.1,
-      "confidence": 0.794
+      "thickness": 0.121,
+      "confidence": 0.92
     }
   ],
   "insufficient_evidence": [

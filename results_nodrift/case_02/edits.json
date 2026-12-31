@@ -22,6 +22,19 @@
       "id": "w21",
       "offset": -0.2407,
       "confidence": 0.939
+    },
+    {
+      "op": "add_wall",
+      "start": [
+        5.5176,
+        -4.4205
+      ],
+      "end": [
+        3.6985,
+        -4.3973
+      ],
+      "thickness": 0.1,
+      "confidence": 0.79
     }
   ],
   "insufficient_evidence": [

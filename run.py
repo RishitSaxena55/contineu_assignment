@@ -235,6 +235,51 @@ def _extract_side_peaks(
                 break
         if not is_dup:
             deduped.append(p)
+
+    # SE(2) tilted-wall fallback: when room rotation (e.g. 1-4 deg) smears a long wall
+    # across multiple 1D offset bins so no sharp histogram peak emerges, fit a 2D line
+    # in (along, offset) space via robust PCA/SVD.
+    if not deduped and length >= 1.5 and len(c_vals) >= 120:
+        pts_ac = np.column_stack([along, c_vals])
+        c_med = float(np.median(c_vals))
+        coarse = np.abs(c_vals - c_med) <= 0.25
+        if coarse.sum() >= 100:
+            sub = pts_ac[coarse]
+            mu = sub.mean(axis=0)
+            _, _, vt = np.linalg.svd(sub - mu, full_matrices=False)
+            dir_v = vt[0]
+            if abs(dir_v[0]) >= 0.995:  # within ~5.7 deg of wall axis
+                n_v = np.array([-dir_v[1], dir_v[0]], dtype=np.float64)
+                res = np.abs((pts_ac - mu) @ n_v)
+                inlier = res <= 0.035
+                if inlier.sum() >= 100:
+                    # Refit once on inliers
+                    sub2 = pts_ac[inlier]
+                    mu = sub2.mean(axis=0)
+                    _, _, vt = np.linalg.svd(sub2 - mu, full_matrices=False)
+                    dir_v = vt[0]
+                    n_v = np.array([-dir_v[1], dir_v[0]], dtype=np.float64)
+                    inlier = np.abs((pts_ac - mu) @ n_v) <= 0.035
+                    slope = float(dir_v[1] / dir_v[0]) if abs(dir_v[0]) > 1e-6 else 0.0
+                    if 0.008 <= abs(slope) <= 0.09:
+                        a_in = along[inlier]
+                        z_in = z_vals[inlier]
+                        lbins = np.clip((a_in / LEN_BIN).astype(int), 0, n_lbins - 1)
+                        cov = float(len(np.unique(lbins)) / n_lbins)
+                        z_span = float(np.percentile(z_in, 95) - np.percentile(z_in, 5))
+                        if cov >= 0.65 and z_span >= 0.45 * wall_h:
+                            c_mid = float(mu[1] + slope * (0.5 * length - mu[0]))
+                            deduped.append({
+                                "side": side,
+                                "offset": c_mid,
+                                "cov": cov,
+                                "count": int(inlier.sum()),
+                                "z_span": z_span,
+                                "z_frac": z_span / max(wall_h, 1e-6),
+                                "density": float(inlier.sum()) / max(length * cov, 0.1),
+                                "score": cov * math.log1p(int(inlier.sum())),
+                                "slope": slope,
+                            })
     return deduped
 
 
@@ -669,7 +714,7 @@ def detect_missing_walls(
     active = np.ones(len(pts_r), dtype=bool)
     cand_faces: list[dict] = []
 
-    for _ in range(24):
+    for _ in range(60):
         idx_a = np.where(active)[0]
         if len(idx_a) < 150:
             break
@@ -704,6 +749,8 @@ def detect_missing_walls(
             d_vals = p_sub[:, :2] @ n_dir
             d_min, d_max = float(d_vals.min()), float(d_vals.max())
             if d_max - d_min < 0.005:
+                active[sm_global] = False
+                found_any = True
                 continue
 
             d_edges = np.arange(d_min - 0.02, d_max + 0.03, 0.015)
@@ -716,6 +763,8 @@ def detect_missing_walls(
             d0 = 0.5 * (d_edges[pk_i] + d_edges[pk_i + 1])
             in_p = np.abs(d_vals - d0) <= 0.06
             if in_p.sum() < 100:
+                active[sm_global[in_p]] = False
+                found_any = True
                 continue
 
             # Refit line direction with 2D PCA on the actual inliers
@@ -730,6 +779,7 @@ def detect_missing_walls(
             plane_global = idx_a[plane_local]
             if len(plane_global) < 120:
                 active[sm_global[in_p]] = False
+                found_any = True
                 continue
 
             # Second PCA pass for sub-degree accuracy
@@ -737,7 +787,13 @@ def detect_missing_walls(
             t_vals = (pts_r[plane_global, :2] - centroid) @ u_fit
             z_vals = pts_r[plane_global, 2]
 
-            for t0, t1, ch in _split_contiguous_segments(t_vals, gap_tol=ADD_GAP_BRIDGE):
+            segs = _split_contiguous_segments(t_vals, gap_tol=ADD_GAP_BRIDGE)
+            if not segs:
+                active[plane_global] = False
+                found_any = True
+                continue
+
+            for t0, t1, ch in segs:
                 seg_global = plane_global[ch]
                 active[seg_global] = False
                 found_any = True
@@ -747,7 +803,7 @@ def detect_missing_walls(
                     continue
                 z_in = z_vals[ch]
                 z_span = float(np.percentile(z_in, 95) - np.percentile(z_in, 5))
-                if z_span < 0.62 * wall_h:
+                if z_span < 0.55 * wall_h:
                     continue
                 # Reject strips only above openings (Rule 8) or low furniture (Rule 6)
                 z_low_frac = float(np.mean(z_in <= z_floor + 0.45 * wall_h))

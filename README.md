@@ -51,8 +51,8 @@ python score.py --cases practice --results results_nodrift
 | Variant | Precision | Recall | F0.5 | Insufficient F1 | Geometry / 18 | Brier | Total / 20 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Reference (`brief.md`) | 0.91 | 0.40 | 0.72 | 0.93 | 13.88 | 0.108 | 14.7 |
-| `run.py --no-drift` | 0.91 | 0.84 | 0.90 | 1.00 | 16.56 | 0.070 | 17.9 |
-| `run.py` (full) | 0.96 | 0.88 | 0.94 | 1.00 | **17.16** | 0.039 | **18.8** |
+| `run.py --no-drift` | 0.92 | 0.92 | 0.92 | 1.00 | 16.88 | 0.066 | 18.2 |
+| `run.py` (full) | 0.96 | 0.96 | 0.96 | 1.00 | **17.44** | 0.037 | **19.1** |
 
 See [report.md](report.md) and `figures/` for the decision rule, controlled drift ablation, failure diagnostics, and synthetic stress tests (`4.0 m` ceiling, `+37°` rotation, mirror copy, and wall tilt limits).
 
