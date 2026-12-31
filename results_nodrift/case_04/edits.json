@@ -1,0 +1,55 @@
+{
+  "edits": [
+    {
+      "op": "delete_wall",
+      "id": "w08",
+      "confidence": 0.888
+    },
+    {
+      "op": "move_wall",
+      "id": "w25",
+      "offset": 0.2848,
+      "confidence": 0.852
+    },
+    {
+      "op": "delete_wall",
+      "id": "w26",
+      "confidence": 0.87
+    },
+    {
+      "op": "move_wall",
+      "id": "w30",
+      "offset": -0.2643,
+      "confidence": 0.95
+    },
+    {
+      "op": "move_wall",
+      "id": "w38",
+      "offset": 0.1693,
+      "confidence": 0.95
+    },
+    {
+      "op": "add_wall",
+      "start": [
+        -0.2568,
+        -2.7519
+      ],
+      "end": [
+        -1.2109,
+        -2.0163
+      ],
+      "thickness": 0.1,
+      "confidence": 0.8
+    }
+  ],
+  "insufficient_evidence": [
+    {
+      "id": "w01",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    },
+    {
+      "id": "w22",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    }
+  ]
+}

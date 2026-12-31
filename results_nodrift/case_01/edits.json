@@ -1,0 +1,48 @@
+{
+  "edits": [
+    {
+      "op": "delete_wall",
+      "id": "w13",
+      "confidence": 0.846
+    },
+    {
+      "op": "move_wall",
+      "id": "w26",
+      "offset": 0.2699,
+      "confidence": 0.928
+    },
+    {
+      "op": "move_wall",
+      "id": "w28",
+      "offset": -0.1491,
+      "confidence": 0.847
+    },
+    {
+      "op": "add_wall",
+      "start": [
+        0.666,
+        4.7225
+      ],
+      "end": [
+        -0.6029,
+        4.7182
+      ],
+      "thickness": 0.1,
+      "confidence": 0.8
+    },
+    {
+      "op": "add_wall",
+      "start": [
+        6.9832,
+        -0.0721
+      ],
+      "end": [
+        6.876,
+        -2.9465
+      ],
+      "thickness": 0.1,
+      "confidence": 0.738
+    }
+  ],
+  "insufficient_evidence": []
+}

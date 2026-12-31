@@ -1,0 +1,31 @@
+{
+  "edits": [
+    {"op": "move_wall", "id": "w13", "offset": -0.176},
+    {"op": "move_wall", "id": "w25", "offset": 0.283},
+    {"op": "move_wall", "id": "w30", "offset": -0.264},
+    {"op": "move_wall", "id": "w38", "offset": 0.17},
+    {"op": "delete_wall", "id": "w26"},
+    {"op": "delete_wall", "id": "w08"},
+    {"op": "add_wall", "start": [-5.224, 5.093], "end": [-7.808, 1.76], "thickness": 0.1},
+    {"op": "add_wall", "start": [-0.172, -2.817], "end": [-1.21, -2.015], "thickness": 0.1}
+  ],
+  "insufficient_evidence": [
+    "w01",
+    "w22"
+  ],
+  "not_scored": [
+    "w05",
+    "w09",
+    "w17",
+    "w19",
+    "w20",
+    "w24",
+    "w29",
+    "w32",
+    "w33",
+    "w34",
+    "w36",
+    "w37",
+    "w39"
+  ]
+}

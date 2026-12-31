@@ -1,0 +1,26 @@
+{
+  "edits": [
+    {"op": "move_wall", "id": "w11", "offset": -0.244},
+    {"op": "move_wall", "id": "w08", "offset": 0.266},
+    {"op": "delete_wall", "id": "w05"},
+    {"op": "add_wall", "start": [2.149, 0.218], "end": [-0.807, -1.062], "thickness": 0.13}
+  ],
+  "insufficient_evidence": [
+    "w01",
+    "w04",
+    "w06",
+    "w12",
+    "w17",
+    "w28",
+    "w29"
+  ],
+  "not_scored": [
+    "w07",
+    "w13",
+    "w15",
+    "w18",
+    "w22",
+    "w26",
+    "w27"
+  ]
+}

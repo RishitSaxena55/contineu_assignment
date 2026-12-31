@@ -1,0 +1,90 @@
+{
+  "edits": [
+    {
+      "op": "delete_wall",
+      "id": "w05",
+      "confidence": 0.883
+    },
+    {
+      "op": "move_wall",
+      "id": "w08",
+      "offset": 0.2648,
+      "confidence": 0.831
+    },
+    {
+      "op": "move_wall",
+      "id": "w11",
+      "offset": -0.2436,
+      "confidence": 0.86
+    },
+    {
+      "op": "add_wall",
+      "start": [
+        2.0727,
+        0.1901
+      ],
+      "end": [
+        -0.6985,
+        -0.9824
+      ],
+      "thickness": 0.1,
+      "confidence": 0.794
+    },
+    {
+      "op": "add_wall",
+      "start": [
+        4.1439,
+        -1.3156
+      ],
+      "end": [
+        3.1582,
+        -1.7249
+      ],
+      "thickness": 0.1,
+      "confidence": 0.8
+    },
+    {
+      "op": "add_wall",
+      "start": [
+        2.3037,
+        -0.4601
+      ],
+      "end": [
+        1.1377,
+        -0.9606
+      ],
+      "thickness": 0.1,
+      "confidence": 0.8
+    }
+  ],
+  "insufficient_evidence": [
+    {
+      "id": "w01",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    },
+    {
+      "id": "w04",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    },
+    {
+      "id": "w06",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    },
+    {
+      "id": "w12",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    },
+    {
+      "id": "w17",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    },
+    {
+      "id": "w28",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    },
+    {
+      "id": "w29",
+      "reason": "no wall surface observed (cov=0.03) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.03, right=0.00)"
+    }
+  ]
+}

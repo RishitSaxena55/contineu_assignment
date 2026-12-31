@@ -1,0 +1,44 @@
+{
+  "edits": [
+    {
+      "op": "delete_wall",
+      "id": "w04",
+      "confidence": 0.891
+    },
+    {
+      "op": "move_wall",
+      "id": "w05",
+      "offset": -0.2086,
+      "confidence": 0.945
+    },
+    {
+      "op": "move_wall",
+      "id": "w07",
+      "offset": 0.179,
+      "confidence": 0.857
+    },
+    {
+      "op": "add_wall",
+      "start": [
+        2.3388,
+        3.1171
+      ],
+      "end": [
+        -1.2129,
+        2.0089
+      ],
+      "thickness": 0.169,
+      "confidence": 0.915
+    }
+  ],
+  "insufficient_evidence": [
+    {
+      "id": "w03",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    },
+    {
+      "id": "w06",
+      "reason": "no wall surface observed (cov=0.00) and no floor/ceiling coverage across wall footprint (under=0.00, left=0.00, right=0.00)"
+    }
+  ]
+}
